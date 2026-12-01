@@ -113,6 +113,8 @@ input:focus, select:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgb
 .filters { display: flex; flex-wrap: wrap; gap: 12px; margin: 22px 0; }
 .filters input { flex: 1 1 260px; }
 .filters select { width: auto; }
+.filters .price-range { display: flex; align-items: center; gap: 6px; }
+.filters .price-range input { flex: 0 1 96px; width: 96px; min-width: 0; }
 .chips { display: flex; gap: 6px; flex-wrap: wrap; }
 .chip { padding: 7px 14px; border-radius: 20px; border: 1px solid var(--line); background: var(--surface); white-space: nowrap; }
 .chip.active { background: var(--gold-grad); color: #221a05; font-weight: 700; }

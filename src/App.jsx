@@ -303,9 +303,12 @@ function Catalog({ data, onSelect }) {
   const [q, setQ] = useState("");
   const [tier, setTier] = useState("all");
   const [sort, setSort] = useState("asc");
+  const [min, setMin] = useState("");
+  const [max, setMax] = useState("");
   const list = useMemo(() => data.cars
-    .filter((c) => c.name.toLowerCase().includes(q.trim().toLowerCase()) && (tier === "all" || c.tier === tier))
-    .sort((a, b) => (sort === "asc" ? a.priceUsd - b.priceUsd : b.priceUsd - a.priceUsd)), [data.cars, q, tier, sort]);
+    .filter((c) => c.name.toLowerCase().includes(q.trim().toLowerCase()) && (tier === "all" || c.tier === tier)
+      && (min === "" || c.priceUsd >= Number(min)) && (max === "" || c.priceUsd <= Number(max)))
+    .sort((a, b) => (sort === "asc" ? a.priceUsd - b.priceUsd : b.priceUsd - a.priceUsd)), [data.cars, q, tier, sort, min, max]);
 
   return (
     <>
@@ -322,6 +325,11 @@ function Catalog({ data, onSelect }) {
           {[["all", t("Barchasi")], ["ekonom", t("Ekonom")], ["premium", "Premium"]].map(([k, l]) => (
             <button key={k} className={tier === k ? "chip active" : "chip"} onClick={() => setTier(k)}>{l}</button>
           ))}
+        </div>
+        <div className="price-range">
+          <input type="number" min="0" inputMode="numeric" placeholder={t("Min $")} aria-label={t("Eng arzon narx ($ / kun)")} value={min} onChange={(e) => setMin(e.target.value)} />
+          <span>–</span>
+          <input type="number" min="0" inputMode="numeric" placeholder={t("Max $")} aria-label={t("Eng qimmat narx ($ / kun)")} value={max} onChange={(e) => setMax(e.target.value)} />
         </div>
         <select value={sort} onChange={(e) => setSort(e.target.value)} aria-label={t("Saralash")}>
           <option value="asc">{t("Avval arzoni")}</option>
