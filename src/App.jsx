@@ -753,11 +753,11 @@ export default function App() {
   // foydalanuvchi holatini kuzatish (ruxsat berildi / bloklandi)
   useEffect(() => {
     if (!user || user.role === "admin") return;
-    const t = setInterval(() => api("/me").then(({ user: u }) => {
+    const timerId = setInterval(() => api("/me").then(({ user: u }) => {
       if (u.status === "blocked") { toast(t("Akkauntingiz bloklandi")); logout(); }
       else if (u.status !== user.status) { setUser(u); if (u.status === "approved") toast(t("🎉 Admin ruxsat berdi!")); }
     }).catch((e) => e.status === 401 && logout()), 4000);
-    return () => clearInterval(t);
+    return () => clearInterval(timerId);
   }, [user, logout, toast]);
 
   // ro'yxatdan o'tgach, tanlangan mashina ochiladi
