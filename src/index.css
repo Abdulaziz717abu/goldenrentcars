@@ -117,7 +117,7 @@ input:focus, select:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgb
 .chip { padding: 7px 14px; border-radius: 20px; border: 1px solid var(--line); background: var(--surface); white-space: nowrap; }
 .chip.active { background: var(--gold-grad); color: #221a05; font-weight: 700; }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 20px; }
-.card { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 18px; box-shadow: var(--shadow); animation: fadeUp .5s both; transition: translate .25s, border-color .25s; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 18px; box-shadow: var(--shadow); transition: translate .25s, border-color .25s; }
 .card:hover { translate: 0 -5px; border-color: var(--gold); }
 .card.premium { border-color: var(--gold); }
 .tier { font-size: .75rem; font-weight: 700; color: var(--accent-text); }

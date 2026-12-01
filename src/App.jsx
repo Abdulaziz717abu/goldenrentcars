@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { LANGS, setCurrentLang, t } from "./i18n.js";
+import { reveal, smoothScroll } from "./motion.js";
 
 const LangContext = createContext(null);
 
@@ -167,7 +168,7 @@ function Modal({ onClose, children }) {
     return () => window.removeEventListener("keydown", esc);
   }, [onClose]);
   return (
-    <div className="overlay" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
+    <div className="overlay" data-lenis-prevent onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
       <div className="modal" role="dialog" aria-modal="true">
         <button className="close" onClick={onClose} aria-label={t("Yopish")}>✕</button>
         {children}
@@ -307,6 +308,8 @@ function Catalog({ data, onSelect }) {
     .filter((c) => c.name.toLowerCase().includes(q.trim().toLowerCase()) && (tier === "all" || c.tier === tier))
     .sort((a, b) => (sort === "asc" ? a.priceUsd - b.priceUsd : b.priceUsd - a.priceUsd)), [data.cars, q, tier, sort]);
 
+  useEffect(() => reveal(".hero, .filters, .card"), []);
+
   return (
     <>
       <section className="hero">
@@ -330,10 +333,10 @@ function Catalog({ data, onSelect }) {
       </div>
       {!list.length && <p className="empty">{t("Bunday mashina topilmadi 🚫")}</p>}
       <div className="grid">
-        {list.map((car, i) => {
+        {list.map((car) => {
           const p = money(car.priceUsd, data.usdRate);
           return (
-            <article key={car.id} className={`card ${car.tier}`} style={{ animationDelay: `${i * 50}ms` }}>
+            <article key={car.id} className={`card ${car.tier}`}>
               <span className="tier">{car.tier === "premium" ? "👑 Premium" : t("Ekonom")}</span>
               <CarArt car={car} />
               <PhotoCredit car={car} />
@@ -741,7 +744,8 @@ export default function App() {
   }, []);
 
   const loadCars = useCallback(() => api("/cars").then((d) => { setData(d); setLoadError(""); }).catch((e) => setLoadError(e.message)), []);
-  useEffect(() => { loadCars(); const t = setInterval(loadCars, 15000); return () => clearInterval(t); }, [loadCars]);
+  useEffect(() => { loadCars(); const id = setInterval(loadCars, 15000); return () => clearInterval(id); }, [loadCars]);
+  useEffect(smoothScroll, []);
 
   const logout = useCallback(() => {
     api("/logout", "POST", {}).catch(() => {});
@@ -753,11 +757,11 @@ export default function App() {
   // foydalanuvchi holatini kuzatish (ruxsat berildi / bloklandi)
   useEffect(() => {
     if (!user || user.role === "admin") return;
-    const t = setInterval(() => api("/me").then(({ user: u }) => {
+    const id = setInterval(() => api("/me").then(({ user: u }) => {
       if (u.status === "blocked") { toast(t("Akkauntingiz bloklandi")); logout(); }
       else if (u.status !== user.status) { setUser(u); if (u.status === "approved") toast(t("🎉 Admin ruxsat berdi!")); }
     }).catch((e) => e.status === 401 && logout()), 4000);
-    return () => clearInterval(t);
+    return () => clearInterval(id);
   }, [user, logout, toast]);
 
   // ro'yxatdan o'tgach, tanlangan mashina ochiladi

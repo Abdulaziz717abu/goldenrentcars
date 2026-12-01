@@ -22,6 +22,8 @@ if (!ADMIN_PHONE || !ADMIN_PASSWORD) throw new Error("server/.env da ADMIN_PHONE
 const DB_FILE = process.env.DB_FILE || path.join(__dirname, "db.json");
 if (!fs.existsSync(DB_FILE)) fs.copyFileSync(path.join(__dirname, "db.seed.json"), DB_FILE);
 const db = JSON.parse(fs.readFileSync(DB_FILE, "utf8"));
+// hostda disk tozalanib ketsa ham, admin chati .env dan tiklanadi
+if (process.env.TELEGRAM_ADMIN_CHAT_ID) db.settings.adminChatId = Number(process.env.TELEGRAM_ADMIN_CHAT_ID);
 function save() {
   fs.writeFileSync(DB_FILE + ".tmp", JSON.stringify(db, null, 2));
   fs.renameSync(DB_FILE + ".tmp", DB_FILE);
