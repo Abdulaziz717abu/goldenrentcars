@@ -1,0 +1,7 @@
+node_modules
+dist
+.env
+.env.local
+server/.env
+server/db.json
+server/db.json.tmp
